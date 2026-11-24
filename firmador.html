@@ -212,6 +212,11 @@
     .sig-box .del{width:26px;height:26px;font-size:15px;top:-13px;right:-13px;}
     .sig-box .handle{width:18px;height:18px;right:-9px;bottom:-9px;}
   }
+  .tabs{display:flex;gap:4px;margin-bottom:22px;border-bottom:1px solid var(--line);overflow-x:auto;}
+  .tab-btn{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:12px 16px;min-height:44px;border:none;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-soft);cursor:pointer;white-space:nowrap;}
+  .tab-btn:hover{color:var(--ink);}
+  .tab-btn.active{color:var(--wax);border-bottom-color:var(--wax);}
+  .tool-wrap{max-width:720px;margin:0 auto;}
   .mbtns{display:flex;flex-wrap:wrap;gap:2px;width:64px;flex-shrink:0;justify-content:flex-end;}
   .mbtn{width:30px;height:30px;font-size:16px;}
   @media(max-width:600px){
@@ -250,6 +255,13 @@
     <div class="signer">LGA</div>
   </header>
 
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn" role="tab" data-tab="sign">Firmar PDF</button>
+    <button class="tab-btn" role="tab" data-tab="merge">Unir imágenes y PDFs</button>
+    <button class="tab-btn" role="tab" data-tab="compress">Comprimir PDF</button>
+  </nav>
+
+  <section id="tab-sign" class="tab-section">
   <div class="steps">
     <div class="step-pill" id="pill1"><span class="n">1</span> Subir PDF</div>
     <div class="step-pill" id="pill2"><span class="n">2</span> Subir firma</div>
@@ -268,37 +280,6 @@
           <div class="fname" id="pdfName"></div>
         </div>
         <input type="file" id="pdfInput" accept="application/pdf">
-      </div>
-
-      <div class="panel">
-        <h2>Unir imágenes y PDFs</h2>
-        <div class="drop" id="imgDrop">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"/></svg>
-          <p>Arrastra imágenes o PDFs aquí, o haz clic (varios a la vez)</p>
-        </div>
-        <input type="file" id="imgInput" accept="image/*,application/pdf" multiple>
-        <button class="btn ghost" id="camBtn" style="margin-top:8px;">📷 Tomar foto con la cámara</button>
-        <input type="file" id="camInput" accept="image/*" capture="environment">
-        <div class="placed-list" id="imgList"></div>
-        <div id="imgControls" style="display:none;">
-          <label class="field">Efecto (imágenes)</label>
-          <select id="imgEffect" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-family:'Inter';font-size:13px;">
-            <option value="none">Ninguno (original)</option>
-            <option value="scan">Escaneado blanco y negro</option>
-            <option value="color">Escaneado a color</option>
-            <option value="gray">Escala de grises</option>
-          </select>
-          <label class="field">Tamaño de página</label>
-          <select id="imgPageSize" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-family:'Inter';font-size:13px;">
-            <option value="a4">A4 (ajustar con margen)</option>
-            <option value="letter" selected>Carta (ajustar con margen)</option>
-            <option value="fit">Tamaño de la imagen</option>
-          </select>
-          <div class="btn-row" style="flex-direction:column;">
-            <button class="btn" id="imgToSignBtn">Unir y abrir para firmar</button>
-            <button class="btn ghost" id="imgDownloadBtn">Unir y descargar PDF</button>
-          </div>
-        </div>
       </div>
 
       <div class="panel">
@@ -368,6 +349,79 @@
       <div class="footer-note">Todo ocurre en tu navegador — el documento no se envía a ningún servidor.</div>
     </div>
   </div>
+  </section>
+
+  <section id="tab-merge" class="tab-section" hidden>
+    <div class="tool-wrap">
+      <div class="panel">
+        <h2>Unir imágenes y PDFs</h2>
+        <div class="drop" id="imgDrop">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"/></svg>
+          <p>Arrastra imágenes o PDFs aquí, o haz clic (varios a la vez)</p>
+        </div>
+        <input type="file" id="imgInput" accept="image/*,.heic,.heif,application/pdf" multiple>
+        <button class="btn ghost" id="camBtn" style="margin-top:8px;">📷 Tomar foto con la cámara</button>
+        <input type="file" id="camInput" accept="image/*" capture="environment">
+        <div class="placed-list" id="imgList"></div>
+        <div id="imgControls" style="display:none;">
+          <label class="field">Efecto (imágenes)</label>
+          <select id="imgEffect" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-family:'Inter';font-size:13px;">
+            <option value="none">Ninguno (original)</option>
+            <option value="scan">Escaneado blanco y negro</option>
+            <option value="color">Escaneado a color</option>
+            <option value="gray">Escala de grises</option>
+          </select>
+          <label class="field">Tamaño de página</label>
+          <select id="imgPageSize" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-family:'Inter';font-size:13px;">
+            <option value="a4">A4 (ajustar con margen)</option>
+            <option value="letter" selected>Carta (ajustar con margen)</option>
+            <option value="fit">Tamaño de la imagen</option>
+          </select>
+          <div class="btn-row" style="flex-direction:column;">
+            <button class="btn" id="imgToSignBtn">Unir y abrir para firmar</button>
+            <button class="btn ghost" id="imgDownloadBtn">Unir y descargar PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-compress" class="tab-section" hidden>
+    <div class="tool-wrap">
+      <div class="panel">
+        <h2>Comprimir PDF</h2>
+        <div class="drop" id="cmpDrop">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          <p>Arrastra tu PDF aquí o haz clic</p>
+          <div class="fname" id="cmpName"></div>
+        </div>
+        <input type="file" id="cmpInput" accept="application/pdf">
+        <div id="cmpControls" style="display:none;">
+          <label class="field">Nivel de compresión</label>
+          <select id="cmpLevel" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-family:'Inter';font-size:13px;">
+            <option value="low">Baja: mejor calidad (150 ppp)</option>
+            <option value="med" selected>Media: equilibrada (110 ppp)</option>
+            <option value="high">Alta: el menor tamaño (72 ppp)</option>
+          </select>
+          <p class="empty-note" style="margin-top:10px;">Cada página se guarda como imagen optimizada. Funciona muy bien con documentos escaneados o fotos; el texto deja de poder seleccionarse o buscarse.</p>
+          <div class="btn-row" style="flex-direction:column;">
+            <button class="btn" id="cmpRun">Comprimir PDF</button>
+          </div>
+          <div id="cmpProgress" style="display:none;margin-top:12px;">
+            <div style="height:8px;background:var(--paper-dim);border-radius:4px;overflow:hidden;"><div id="cmpBar" style="height:100%;width:0;background:var(--wax);transition:width .15s;"></div></div>
+            <p class="empty-note" id="cmpStatus" style="margin-top:6px;"></p>
+          </div>
+          <div id="cmpResult" style="display:none;margin-top:14px;padding:12px;background:var(--paper-dim);border-radius:4px;">
+            <div id="cmpResultText" style="font-size:13px;line-height:1.5;"></div>
+            <div class="btn-row" id="cmpActions" style="flex-direction:column;">
+              <button class="btn wax" id="cmpDownloadBtn">Descargar PDF comprimido</button>
+              <button class="btn ghost" id="cmpSignBtn">Abrir para firmar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -419,6 +473,31 @@ const matchList = document.getElementById('matchList');
 const matchEmpty = document.getElementById('matchEmpty');
 const placedPanel = document.getElementById('placedPanel');
 const placedList = document.getElementById('placedList');
+
+// ---------- Pestañas ----------
+const TAB_HASH = {sign:'firmar', merge:'unir', compress:'comprimir'};
+const tabSign = document.getElementById('tab-sign');
+function tabFromHash(){
+  const h = location.hash.replace('#', '');
+  return Object.keys(TAB_HASH).find(k=>TAB_HASH[k] === h) || 'sign';
+}
+function showTab(name){
+  document.querySelectorAll('.tab-section').forEach(s=>{ s.hidden = s.id !== 'tab-' + name; });
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    const on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  });
+  try{ if(location.hash !== '#' + TAB_HASH[name]) history.replaceState(null, '', '#' + TAB_HASH[name]); }catch(_){}
+}
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    showTab(b.dataset.tab);
+    window.scrollTo(0, 0);
+    if(b.dataset.tab === 'sign') scheduleRerender(); // el visor se vuelve a medir al mostrarse
+  });
+});
+window.addEventListener('hashchange', ()=>{ showTab(tabFromHash()); scheduleRerender(); });
 
 function setPill(step){
   for(let i=1;i<=4;i++){
@@ -893,6 +972,7 @@ function makeResizable(handle, box, sig){
 
 let resizeTimer = null;
 function scheduleRerender(){
+  if(tabSign.hidden) return;
   if(!pdfDoc) return;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(()=>{ renderPage(); }, 200);
@@ -975,8 +1055,43 @@ function scrollToViewerOnPhone(){
   if(window.innerWidth <= 840) document.querySelector('.viewer').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
+// ---------- HEIC (fotos de iPhone) ----------
+// Casi ningún navegador (salvo Safari) abre HEIC; se convierte a JPG con heic2any, que se descarga solo cuando hace falta.
+function isHeic(f){ return /\.(heic|heif)$/i.test(f.name) || /^image\/hei[cf]/i.test(f.type); }
+let heicLoader = null;
+function loadHeicLib(){
+  if(window.heic2any) return Promise.resolve();
+  if(!heicLoader){
+    heicLoader = new Promise((resolve, reject)=>{
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js';
+      s.onload = resolve;
+      s.onerror = ()=>{ heicLoader = null; reject(new Error('No se pudo cargar el conversor HEIC; revisa tu conexión.')); };
+      document.head.appendChild(s);
+    });
+  }
+  return heicLoader;
+}
+async function heicToJpeg(f){
+  const p = imgDrop.querySelector('p');
+  const oldText = p.textContent;
+  p.textContent = 'Convirtiendo ' + f.name + '…';
+  try{
+    await loadHeicLib();
+    let out = await heic2any({blob: f, toType: 'image/jpeg', quality: 0.92});
+    if(Array.isArray(out)) out = out[0];
+    return new File([out], f.name.replace(/\.(heic|heif)$/i, '') + '.jpg', {type: 'image/jpeg'});
+  }catch(err){
+    alert('No se pudo abrir ' + f.name + '. ' + ((err && err.message) || ''));
+    return null;
+  }finally{
+    p.textContent = oldText;
+  }
+}
+
 async function addMergeFiles(fileList){
-  for(const f of Array.from(fileList)){
+  for(let f of Array.from(fileList)){
+    if(isHeic(f)){ f = await heicToJpeg(f); if(!f) continue; }
     if(f.type.startsWith('image/')){
       mergeItems.push({id:++mergeCounter, file:f, kind:'img', rot:0, thumb:URL.createObjectURL(f)});
     } else if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)){
@@ -1388,6 +1503,7 @@ async function runMerge(action){
     const bytes = await buildMergedPdf();
     const name = mergedOutputName();
     if(action === 'sign'){
+      showTab('sign');
       await loadPdfFile(new File([bytes], name, {type:'application/pdf'}));
     } else {
       const url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
@@ -1406,6 +1522,126 @@ async function runMerge(action){
 }
 imgToSignBtn.addEventListener('click', ()=>runMerge('sign'));
 imgDownloadBtn.addEventListener('click', ()=>runMerge('download'));
+
+// ---------- Comprimir PDF ----------
+// Cada página se dibuja con pdf.js y se vuelve a guardar como JPG en un PDF nuevo.
+const CMP_LEVELS = {low:{dpi:150, q:0.8}, med:{dpi:110, q:0.65}, high:{dpi:72, q:0.5}};
+const cmpDrop = document.getElementById('cmpDrop');
+const cmpInput = document.getElementById('cmpInput');
+const cmpName = document.getElementById('cmpName');
+const cmpControls = document.getElementById('cmpControls');
+const cmpLevel = document.getElementById('cmpLevel');
+const cmpRun = document.getElementById('cmpRun');
+const cmpProgress = document.getElementById('cmpProgress');
+const cmpBar = document.getElementById('cmpBar');
+const cmpStatus = document.getElementById('cmpStatus');
+const cmpResult = document.getElementById('cmpResult');
+const cmpResultText = document.getElementById('cmpResultText');
+const cmpActions = document.getElementById('cmpActions');
+const cmpDownloadBtn = document.getElementById('cmpDownloadBtn');
+const cmpSignBtn = document.getElementById('cmpSignBtn');
+let cmpFile = null;
+let cmpOut = null; // {bytes, name}
+
+function formatBytes(n){
+  if(n < 1024) return n + ' B';
+  if(n < 1048576) return Math.round(n/1024) + ' KB';
+  return (n/1048576).toFixed(2) + ' MB';
+}
+
+cmpDrop.addEventListener('click', ()=>cmpInput.click());
+['dragover','dragleave','drop'].forEach(ev=>{
+  cmpDrop.addEventListener(ev, e=>{e.preventDefault(); e.stopPropagation();});
+});
+cmpDrop.addEventListener('drop', e=>setCmpFile(e.dataTransfer.files[0]));
+cmpInput.addEventListener('change', e=>{ setCmpFile(e.target.files[0]); cmpInput.value = ''; });
+
+function setCmpFile(f){
+  if(!f) return;
+  if(f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)){ alert('Elige un archivo PDF.'); return; }
+  cmpFile = f;
+  cmpOut = null;
+  cmpName.textContent = f.name + ' · ' + formatBytes(f.size);
+  cmpDrop.classList.add('filled');
+  cmpControls.style.display = 'block';
+  cmpResult.style.display = 'none';
+  cmpProgress.style.display = 'none';
+}
+
+async function compressPdf(file, level, onProgress){
+  const cfg = CMP_LEVELS[level];
+  const src = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+  const out = await PDFLib.PDFDocument.create();
+  for(let n = 1; n <= src.numPages; n++){
+    const page = await src.getPage(n);
+    const base = page.getViewport({scale:1}); // en puntos, ya con la rotación de la página
+    const scale = Math.min(cfg.dpi/72, 3000 / Math.max(base.width, base.height));
+    const vp = page.getViewport({scale});
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(vp.width);
+    canvas.height = Math.round(vp.height);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({canvasContext: ctx, viewport: vp}).promise;
+    const blob = await new Promise(r=>canvas.toBlob(r, 'image/jpeg', cfg.q));
+    canvas.width = canvas.height = 0; // libera memoria (importante en celulares)
+    if(!blob) throw new Error('No se pudo procesar la página ' + n);
+    const img = await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+    const pg = out.addPage([base.width, base.height]);
+    pg.drawImage(img, {x:0, y:0, width:base.width, height:base.height});
+    onProgress(n, src.numPages);
+  }
+  return await out.save();
+}
+
+cmpRun.addEventListener('click', async ()=>{
+  if(!cmpFile) return;
+  cmpRun.disabled = true;
+  cmpResult.style.display = 'none';
+  cmpProgress.style.display = 'block';
+  cmpBar.style.width = '0';
+  cmpStatus.textContent = 'Preparando…';
+  try{
+    const bytes = await compressPdf(cmpFile, cmpLevel.value, (n, total)=>{
+      cmpBar.style.width = (n/total*100) + '%';
+      cmpStatus.textContent = 'Procesando página ' + n + ' de ' + total + '…';
+    });
+    const smaller = bytes.length < cmpFile.size;
+    cmpOut = {bytes, name: cmpFile.name.replace(/\.pdf$/i, '') + '-comprimido.pdf'};
+    const pct = Math.round((1 - bytes.length/cmpFile.size) * 100);
+    cmpResultText.textContent = smaller
+      ? 'Original: ' + formatBytes(cmpFile.size) + ' → Comprimido: ' + formatBytes(bytes.length) + ' (' + pct + '% menos).'
+      : 'Este PDF ya es liviano: el resultado (' + formatBytes(bytes.length) + ') no es menor que el original (' + formatBytes(cmpFile.size) + '). Prueba un nivel más alto o conserva el original.';
+    cmpActions.style.display = smaller ? 'flex' : 'none';
+    cmpResult.style.display = 'block';
+    cmpStatus.textContent = 'Listo.';
+  }catch(err){
+    console.error(err);
+    alert(err && err.name === 'PasswordException'
+      ? 'Ese PDF está protegido con contraseña.'
+      : 'No se pudo comprimir el PDF: ' + ((err && err.message) || err));
+    cmpProgress.style.display = 'none';
+  }finally{
+    cmpRun.disabled = false;
+  }
+});
+
+cmpDownloadBtn.addEventListener('click', ()=>{
+  if(!cmpOut) return;
+  const url = URL.createObjectURL(new Blob([cmpOut.bytes], {type:'application/pdf'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = cmpOut.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+cmpSignBtn.addEventListener('click', async ()=>{
+  if(!cmpOut) return;
+  showTab('sign');
+  await loadPdfFile(new File([cmpOut.bytes], cmpOut.name, {type:'application/pdf'}));
+});
+
+showTab(tabFromHash());
 
 function base64ToUint8(base64){
   const raw = atob(base64);
