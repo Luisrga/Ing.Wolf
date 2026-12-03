@@ -98,7 +98,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
 .svc .media>svg,.svc .media>img,.svc .media>video,.svc .media>iframe{width:100%;height:100%;display:block;object-fit:cover;border:0}
 .svc .ex{position:absolute;left:10px;top:10px;z-index:2;font-size:.7rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted)}
 .svc .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.svc .body p{flex:1}
+.svc .body p.d{flex:1}
+.exs{margin:0 0 14px}
+.exs small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.exs div{display:flex;flex-wrap:wrap;gap:6px}
+.card a.go.ex-chip{font-size:.84rem;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);line-height:1.3;transition:border-color .2s,background .2s}
+.card a.go.ex-chip:hover{border-color:var(--accent)}
 .svc .body .btn{align-self:flex-start}
 /* ilustraciones */
 .a-fill{fill:var(--card)}.a-edge{stroke:var(--border);stroke-width:1.5}
@@ -287,14 +292,14 @@ var TEXT = {
       contactTitle:"Hablemos",contactText:"¿Tienes un proyecto en mente? Escríbeme.",cta:"Escríbeme por WhatsApp",
       navServices:"Servicios",navProjects:"Proyectos",servicesTitle:"Servicios",
       servicesSub:"Soluciones de tecnología para tu casa o negocio. Elige un servicio y cotiza con el asistente.",
-      live:"Ejemplo real",example:"Ejemplo ilustrativo",quote:"Cotizar",before:"Antes",after:"Después",slide:"Desliza para comparar",
+      examples:"Ejemplos",exampleOne:"Ejemplo",live:"Ejemplo real",example:"Ejemplo ilustrativo",quote:"Cotizar",before:"Antes",after:"Después",slide:"Desliza para comparar",
       linkedin:"LinkedIn",instagram:"Instagram",whatsapp:"WhatsApp",view:"Ver proyecto",
       toDark:"🌙 Oscuro",toLight:"☀️ Claro",otherLang:"English"},
   en:{tagline:"Engineering, technology and projects that solve real problems.",projects:"Projects",
       contactTitle:"Let's talk",contactText:"Have a project in mind? Message me.",cta:"Message me on WhatsApp",
       navServices:"Services",navProjects:"Projects",servicesTitle:"Services",
       servicesSub:"Technology solutions for your home or business. Pick a service and get a quote with the assistant.",
-      live:"Real example",example:"Illustrative example",quote:"Get a quote",before:"Before",after:"After",slide:"Slide to compare",
+      examples:"Examples",exampleOne:"Example",live:"Real example",example:"Illustrative example",quote:"Get a quote",before:"Before",after:"After",slide:"Slide to compare",
       linkedin:"LinkedIn",instagram:"Instagram",whatsapp:"WhatsApp",view:"View project",
       toDark:"🌙 Dark",toLight:"☀️ Light",otherLang:"Español"}
 };
@@ -312,9 +317,9 @@ var WA = "https://wa.me/529982212631?text=";
 var SERVICES = [
   { id:"web", art:"web", media:{type:"site", src:"https://asurpropuesta2026.lrgahus.workers.dev/"},
     examples:[
-      {url:"https://asurpropuesta2026.lrgahus.workers.dev/", label:{es:"Ver ejemplo en vivo: propuesta de rediseño ASUR", en:"See live example: ASUR redesign proposal"}},
-      {url:"https://garnetmovil.github.io/CancunMx/", label:{es:"Ver ejemplo en vivo: Garnet Móvil Cancún", en:"See live example: Garnet Móvil Cancún"}},
-      {url:"https://mx.naveliayachts.workers.dev/", label:{es:"Ver ejemplo en vivo: Navelia Yachts Cancún", en:"See live example: Navelia Yachts Cancún"}}
+      {url:"https://asurpropuesta2026.lrgahus.workers.dev/", name:"ASUR", label:{es:"Ver ejemplo en vivo: propuesta de rediseño ASUR", en:"See live example: ASUR redesign proposal"}},
+      {url:"https://garnetmovil.github.io/CancunMx/", name:"Garnet Móvil", label:{es:"Ver ejemplo en vivo: Garnet Móvil Cancún", en:"See live example: Garnet Móvil Cancún"}},
+      {url:"https://mx.naveliayachts.workers.dev/", name:"Navelia Yachts", label:{es:"Ver ejemplo en vivo: Navelia Yachts Cancún", en:"See live example: Navelia Yachts Cancún"}}
     ],
     short:{es:"Páginas web", en:"Websites"},
     title:{es:"Páginas web a tu medida", en:"Custom websites"},
@@ -329,7 +334,7 @@ var SERVICES = [
           en:"We enhance your property photos and produce a walkthrough video so it sells or rents faster."},
     kw:["inmueble","bienes","raiz","propiedad","casa","render","real estate","property","tour","recorrido"] },
   { id:"menu", art:"menu", media:{type:"site", src:"https://marykekas.com/"},
-    example:{url:"https://marykekas.com/", label:{es:"Ver ejemplo en vivo: menú de Mary Kekas", en:"See live example: Mary Kekas menu"}},
+    example:{url:"https://marykekas.com/", name:"Mary Kekas", label:{es:"Ver ejemplo en vivo: menú de Mary Kekas", en:"See live example: Mary Kekas menu"}},
     short:{es:"Menús", en:"Menus"},
     title:{es:"Menús para restaurantes", en:"Restaurant menus"},
     desc:{es:"Diseño de menús para tu restaurante, listos para imprimir o compartir en digital.",
@@ -337,8 +342,8 @@ var SERVICES = [
     kw:["menu","restaurante","restaurant","comida"] },
   { id:"catalog", art:"catalog", media:null,
     examples:[
-      {url:"docs/catalogo-navelia-yachts.pdf", label:{es:"Ver ejemplo: catálogo en PDF de Navelia Yachts", en:"See example: Navelia Yachts PDF catalog"}},
-      {url:"https://mx.naveliayachts.workers.dev/", label:{es:"Ver ejemplo en vivo: página con catálogo de Navelia Yachts", en:"See live example: Navelia Yachts site with catalog"}}
+      {url:"docs/catalogo-navelia-yachts.pdf", name:{es:"Catálogo PDF", en:"PDF catalog"}, label:{es:"Ver ejemplo: catálogo en PDF de Navelia Yachts", en:"See example: Navelia Yachts PDF catalog"}},
+      {url:"https://mx.naveliayachts.workers.dev/", name:{es:"Web con catálogo", en:"Site with catalog"}, label:{es:"Ver ejemplo en vivo: página con catálogo de Navelia Yachts", en:"See live example: Navelia Yachts site with catalog"}}
     ],
     short:{es:"Catálogos", en:"Catalogs"},
     title:{es:"Catálogos de productos", en:"Product catalogs"},
@@ -359,7 +364,7 @@ var SERVICES = [
     kw:["cctv","camara","camera","vigilancia","seguridad","security","surveillance"] },
   { id:"support", art:"server", media:null,
     examples:[
-      {url:"docs/consultoria-ftth.pdf", label:{es:"Ver ejemplo: propuesta de puesta en marcha FTTH (PDF)", en:"See example: FTTH rack setup proposal (PDF)"}}
+      {url:"docs/consultoria-ftth.pdf", name:{es:"Propuesta FTTH (PDF)", en:"FTTH proposal (PDF)"}, label:{es:"Ver ejemplo: propuesta de puesta en marcha FTTH (PDF)", en:"See example: FTTH rack setup proposal (PDF)"}}
     ],
     short:{es:"Soporte y redes", en:"Support & networks"},
     title:{es:"Soporte de sistemas, redes y servidores", en:"Systems, networks and servers"},
@@ -459,11 +464,15 @@ function renderServices(t){
   var box = document.getElementById("services");
   box.innerHTML = SERVICES.map(function(s, i){
     return '<article class="card reveal" style="--d:' + (i % 3) + '"><div class="media">' + mediaFor(s, t) + '</div><div class="body">' +
-      '<h3>' + s.title[lang] + '</h3><p>' + s.desc[lang] + '</p>' +
+      '<h3>' + s.title[lang] + '</h3><p class="d">' + s.desc[lang] + '</p>' +
       (s.tags ? '<div class="tags">' + s.tags[lang].map(function(x){ return '<span>' + x + '</span>'; }).join("") + '</div>' : "") +
-      (s.examples || (s.example ? [s.example] : [])).map(function(ex){
-        return '<p><a class="go" href="' + ex.url + '"' + (ex.same ? '' : ' target="_blank" rel="noopener"') + '>' + ex.label[lang] + ' <span>→</span></a></p>';
-      }).join("") +
+      (function(){
+        var list = s.examples || (s.example ? [s.example] : []);
+        if (!list.length) return "";
+        return '<div class="exs"><small>' + (list.length > 1 ? t.examples : t.exampleOne) + '</small><div>' + list.map(function(ex){
+          return '<a class="go ex-chip" href="' + ex.url + '" title="' + ex.label[lang] + '"' + (ex.same ? '' : ' target="_blank" rel="noopener"') + '>' + (ex.name ? ex.name[lang] || ex.name : ex.label[lang]) + ' <span>→</span></a>';
+        }).join("") + '</div></div>';
+      })() +
       '<button class="btn" type="button" data-svc="' + s.id + '">' + t.quote + ' <span>→</span></button></div></article>';
   }).join("");
   box.querySelectorAll(".reveal").forEach(watch);
