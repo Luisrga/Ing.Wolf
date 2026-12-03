@@ -311,7 +311,11 @@ var WA = "https://wa.me/529982212631?text=";
 //   {type:"youtube", id:"ID_DEL_VIDEO"}
 var SERVICES = [
   { id:"web", art:"web", media:{type:"site", src:"https://asurpropuesta2026.lrgahus.workers.dev/"},
-    example:{url:"https://asurpropuesta2026.lrgahus.workers.dev/", label:{es:"Ver ejemplo en vivo: propuesta de rediseño ASUR", en:"See live example: ASUR redesign proposal"}},
+    examples:[
+      {url:"https://asurpropuesta2026.lrgahus.workers.dev/", label:{es:"Ver ejemplo en vivo: propuesta de rediseño ASUR", en:"See live example: ASUR redesign proposal"}},
+      {url:"https://garnetmovil.github.io/CancunMx/", label:{es:"Ver ejemplo en vivo: Garnet Móvil Cancún", en:"See live example: Garnet Móvil Cancún"}},
+      {url:"https://mx.naveliayachts.workers.dev/", label:{es:"Ver ejemplo en vivo: Navelia Yachts Cancún", en:"See live example: Navelia Yachts Cancún"}}
+    ],
     short:{es:"Páginas web", en:"Websites"},
     title:{es:"Páginas web a tu medida", en:"Custom websites"},
     desc:{es:"Diseño y desarrollo de tu página web. Sin suscripción: un solo pago que cubre un año, con SEO para que te encuentren en Google.",
@@ -332,6 +336,10 @@ var SERVICES = [
           en:"Menu design for your restaurant, ready to print or share digitally."},
     kw:["menu","restaurante","restaurant","comida"] },
   { id:"catalog", art:"catalog", media:null,
+    examples:[
+      {url:"docs/catalogo-navelia-yachts.pdf", label:{es:"Ver ejemplo: catálogo en PDF de Navelia Yachts", en:"See example: Navelia Yachts PDF catalog"}},
+      {url:"https://mx.naveliayachts.workers.dev/", label:{es:"Ver ejemplo en vivo: página con catálogo de Navelia Yachts", en:"See live example: Navelia Yachts site with catalog"}}
+    ],
     short:{es:"Catálogos", en:"Catalogs"},
     title:{es:"Catálogos de productos", en:"Product catalogs"},
     desc:{es:"Catálogos listos para compartir con tus clientes, con fotos, descripciones y precios de tus productos.",
@@ -350,6 +358,9 @@ var SERVICES = [
           en:"Installation and setup of video surveillance cameras for your home or business."},
     kw:["cctv","camara","camera","vigilancia","seguridad","security","surveillance"] },
   { id:"support", art:"server", media:null,
+    examples:[
+      {url:"docs/consultoria-ftth.pdf", label:{es:"Ver ejemplo: propuesta de puesta en marcha FTTH (PDF)", en:"See example: FTTH rack setup proposal (PDF)"}}
+    ],
     short:{es:"Soporte y redes", en:"Support & networks"},
     title:{es:"Soporte de sistemas, redes y servidores", en:"Systems, networks and servers"},
     desc:{es:"Soporte técnico, sistemas y redes, instalación y mantenimiento de servidores Microsoft y Linux.",
@@ -450,7 +461,9 @@ function renderServices(t){
     return '<article class="card reveal" style="--d:' + (i % 3) + '"><div class="media">' + mediaFor(s, t) + '</div><div class="body">' +
       '<h3>' + s.title[lang] + '</h3><p>' + s.desc[lang] + '</p>' +
       (s.tags ? '<div class="tags">' + s.tags[lang].map(function(x){ return '<span>' + x + '</span>'; }).join("") + '</div>' : "") +
-      (s.example ? '<p><a class="go" href="' + s.example.url + '"' + (s.example.same ? '' : ' target="_blank" rel="noopener"') + '>' + s.example.label[lang] + ' <span>→</span></a></p>' : "") +
+      (s.examples || (s.example ? [s.example] : [])).map(function(ex){
+        return '<p><a class="go" href="' + ex.url + '"' + (ex.same ? '' : ' target="_blank" rel="noopener"') + '>' + ex.label[lang] + ' <span>→</span></a></p>';
+      }).join("") +
       '<button class="btn" type="button" data-svc="' + s.id + '">' + t.quote + ' <span>→</span></button></div></article>';
   }).join("");
   box.querySelectorAll(".reveal").forEach(watch);
