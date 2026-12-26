@@ -464,6 +464,16 @@ var SERVICES = [
           en:"Sales, inventory, costs and staff in one place: real-time reports, recipe cost and margin per dish, low-stock alerts and a PIN-and-photo time clock."},
     tags:{es:["Ventas","Inventario","Costos","Checador"], en:["Sales","Inventory","Costs","Time clock"]},
     kw:["punto de venta","pos","caja","restaurante","restaurant","inventario","inventory","costos","checador","ventas","sales","cafeteria"] },
+  { id:"videos", art:"web", media:{type:"img", src:"docs/portada-videos.jpg", real:true},
+    examples:[
+      {url:"docs/videos-publicitarios.html", name:{es:"Kuro Store", en:"Kuro Store"}, label:{es:"Ver ejemplo: videos publicitarios para Kuro Store", en:"See example: ad videos for Kuro Store"}}
+    ],
+    short:{es:"Videos animados", en:"Animated videos"},
+    title:{es:"Videos animados para negocios", en:"Animated videos for businesses"},
+    desc:{es:"Videos verticales de 20 a 30 segundos para redes sociales, con guion, voz, subtítulos, portada y una ronda de cambios. Anticipo del 50 %.",
+          en:"20 to 30 second vertical videos for social media, with script, voice-over, subtitles, cover and one round of changes. 50% deposit."},
+    tags:{es:["4 videos: $3,500 (US$195)","8 videos: $6,500 (US$360)","12 videos: $9,000 (US$500)"], en:["4 videos: MXN 3,500 (US$195)","8 videos: MXN 6,500 (US$360)","12 videos: MXN 9,000 (US$500)"]},
+    kw:["video","videos","animado","animacion","animation","anuncio","publicidad","reel","reels","tiktok","ads"] },
   { id:"estate", art:"estate", media:null,
     short:{es:"Bienes raíces", en:"Real estate"},
     title:{es:"Renderizado para bienes raíces", en:"Real estate rendering"},
@@ -570,7 +580,7 @@ function mediaFor(s, t){
   var m = s.media;
   if (m) {
     if (m.type === "site") return '<iframe class="site" src="' + m.src + '" title="' + s.title[lang] + '" loading="lazy" tabindex="-1" scrolling="no"></iframe><span class="ex">' + t.live + '</span>';
-    if (m.type === "img") return '<img src="' + m.src + '" alt="' + s.title[lang] + '" loading="lazy">';
+    if (m.type === "img") return '<img src="' + m.src + '" alt="' + s.title[lang] + '" loading="lazy">' + (m.real ? '<span class="ex">' + t.live + '</span>' : "");
     if (m.type === "video") return '<video controls playsinline preload="metadata" src="' + m.src + '"' + (m.poster ? ' poster="' + m.poster + '"' : '') + '></video>';
     if (m.type === "youtube") return '<iframe src="https://www.youtube-nocookie.com/embed/' + m.id + '" title="' + s.title[lang] + '" loading="lazy" allowfullscreen></iframe>';
   }
