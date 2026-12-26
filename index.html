@@ -916,6 +916,12 @@ document.querySelectorAll("main .reveal").forEach(watch);
 render();
 addEventListener("load", function(){ fitSites(); });
 addEventListener("resize", fitSites);
+
+// Enlace directo: ?cotizar=id abre el asistente en ese servicio
+(function(){
+  var m = /[?&]cotizar=([a-z]+)/.exec(location.search);
+  if (m) quoteFor(m[1]);
+})();
 </script>
 </body>
 </html>
