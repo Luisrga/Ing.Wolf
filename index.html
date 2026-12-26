@@ -474,6 +474,13 @@ var SERVICES = [
           en:"20 to 30 second vertical videos for social media, with script, voice-over, subtitles, cover and one round of changes. 50% deposit."},
     tags:{es:["4 videos: $1,750 (US$97)","8 videos: $3,250 (US$180)","12 videos: $4,500 (US$250)"], en:["4 videos: MXN 1,750 (US$97)","8 videos: MXN 3,250 (US$180)","12 videos: MXN 4,500 (US$250)"]},
     kw:["video","videos","animado","animacion","animation","anuncio","publicidad","reel","reels","tiktok","ads"] },
+  { id:"checador", art:"clock", media:null,
+    short:{es:"Reloj checador", en:"Time clock"},
+    title:{es:"Sistema de reloj checador para México", en:"Employee time clock system for Mexico"},
+    desc:{es:"Tus empleados registran entrada y salida en una tablet o celular con PIN y foto. Desde el panel administras turnos, sucursales, personal remoto, correcciones, horas extra y reportes.",
+          en:"Employees clock in and out on a tablet or phone with a PIN and photo. Manage shifts, branches, remote staff, corrections, overtime and reports from one panel."},
+    tags:{es:["PIN y foto","Turnos","Horas extra","Reportes"], en:["PIN and photo","Shifts","Overtime","Reports"]},
+    kw:["reloj","checador","asistencia","entrada y salida","horas extra","empleados","nomina","time clock","attendance"] },
   { id:"estate", art:"estate", media:null,
     short:{es:"Bienes raíces", en:"Real estate"},
     title:{es:"Renderizado para bienes raíces", en:"Real estate rendering"},
@@ -555,6 +562,7 @@ var ART = {
     '<g class="a-bub"><rect x="24" y="18" width="150" height="32" rx="12" class="a-fill a-edge"/><rect class="a-line" x="38" y="28" width="100" height="6" rx="3"/><rect class="a-line" x="38" y="38" width="64" height="6" rx="3"/></g>' +
     '<g class="a-bub" style="animation-delay:1.6s"><rect x="146" y="62" width="150" height="32" rx="12" class="a-acc"/><rect x="160" y="72" width="96" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="160" y="82" width="60" height="6" rx="3" fill="#fff" opacity=".85"/></g>' +
     '<g class="a-bub" style="animation-delay:3.2s"><rect x="24" y="106" width="176" height="44" rx="12" class="a-fill a-edge"/><rect class="a-line" x="38" y="116" width="140" height="6" rx="3"/><rect class="a-line" x="38" y="127" width="110" height="6" rx="3"/><rect class="a-acc" x="38" y="138" width="40" height="6" rx="3"/></g>'); },
+  clock: function(){ return svg('<rect x="34" y="18" width="150" height="144" rx="12" fill="#0B1224" class="a-edge"/><circle class="a-s" cx="109" cy="62" r="28"/><path class="a-s" d="M109 44 V62 L124 72"/>' + [0,1,2,3,4,5].map(function(i){ return '<circle class="a-acc" cx="' + (79 + (i%3)*30) + '" cy="' + (112 + Math.floor(i/3)*26) + '" r="9"/>'; }).join("") + '<rect x="202" y="40" width="90" height="28" rx="8" class="a-acc"/><rect x="202" y="78" width="90" height="28" rx="8" class="a-soft"/><rect x="202" y="116" width="62" height="10" rx="5" class="a-line"/>'); },
   cctv: function(){
     var t = ''; for (var i = 0; i < 4; i++) { var x = 20 + (i % 2) * 144, y = 14 + Math.floor(i / 2) * 80;
       t += '<svg x="' + x + '" y="' + y + '" width="136" height="74"><rect width="136" height="74" rx="6" fill="#0B1224"/><polygon points="0,56 136,48 136,74 0,74" fill="#14233F"/><rect class="a-acc a-scan" style="animation-delay:' + (i * .6) + 's" width="136" height="14" opacity=".22"/><circle class="a-blink" cx="14" cy="13" r="4" fill="#F87171" style="animation-delay:' + (i * .3) + 's"/><rect x="24" y="10" width="22" height="6" rx="3" fill="#94A3B8" opacity=".6"/></svg>'; }
