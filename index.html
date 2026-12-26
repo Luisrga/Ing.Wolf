@@ -466,13 +466,15 @@ var SERVICES = [
     kw:["punto de venta","pos","caja","restaurante","restaurant","inventario","inventory","costos","checador","ventas","sales","cafeteria"] },
   { id:"videos", art:"web", media:{type:"img", src:"docs/portada-videos.jpg", real:true},
     examples:[
-      {url:"docs/videos-publicitarios.html", name:{es:"Kuro Store", en:"Kuro Store"}, label:{es:"Ver ejemplo: videos publicitarios para Kuro Store", en:"See example: ad videos for Kuro Store"}}
+      {url:"docs/videos-publicitarios.html", name:{es:"Kuro Store", en:"Kuro Store"}, label:{es:"Ver ejemplo: videos publicitarios para Kuro Store", en:"See example: ad videos for Kuro Store"}},
+      {url:"https://www.instagram.com/kurostore123/", social:true, name:{es:"Instagram", en:"Instagram"}, label:{es:"Instagram de Kuro Store", en:"Kuro Store on Instagram"}},
+      {url:"https://www.facebook.com/profile.php?id=61596337696992", social:true, name:{es:"Facebook", en:"Facebook"}, label:{es:"Facebook de Kuro Store", en:"Kuro Store on Facebook"}}
     ],
     short:{es:"Videos animados", en:"Animated videos"},
     title:{es:"Videos animados para negocios", en:"Animated videos for businesses"},
     desc:{es:"Videos verticales de 20 a 30 segundos para redes sociales, con guion, voz, subtítulos, portada y una ronda de cambios. Anticipo del 50 %.",
           en:"20 to 30 second vertical videos for social media, with script, voice-over, subtitles, cover and one round of changes. 50% deposit."},
-    tags:{es:["4 videos: $3,500 (US$195)","8 videos: $6,500 (US$360)","12 videos: $9,000 (US$500)"], en:["4 videos: MXN 3,500 (US$195)","8 videos: MXN 6,500 (US$360)","12 videos: MXN 9,000 (US$500)"]},
+    tags:{es:["4 videos: $1,750 (US$97)","8 videos: $3,250 (US$180)","12 videos: $4,500 (US$250)"], en:["4 videos: MXN 1,750 (US$97)","8 videos: MXN 3,250 (US$180)","12 videos: MXN 4,500 (US$250)"]},
     kw:["video","videos","animado","animacion","animation","anuncio","publicidad","reel","reels","tiktok","ads"] },
   { id:"estate", art:"estate", media:null,
     short:{es:"Bienes raíces", en:"Real estate"},
@@ -795,7 +797,7 @@ var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"
 
 function uniqueExamples(){
   var u = {};
-  SERVICES.forEach(function(s){ (s.examples || (s.example ? [s.example] : [])).forEach(function(e){ u[e.url] = 1; }); });
+  SERVICES.forEach(function(s){ (s.examples || (s.example ? [s.example] : [])).forEach(function(e){ if (!e.social) u[e.url] = 1; }); });
   return Object.keys(u).length;
 }
 function countUp(el){
