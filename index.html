@@ -228,6 +228,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
 .sec-head h2{margin:0;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-.03em;flex:1}
 .sec-head h2::after{height:3px;margin-left:6px}
 .sec .sub{margin:6px 0 24px;font-size:1.02rem}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.net-card{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.net-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.net-card svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.net-card span{display:flex;flex-direction:column;flex:1;min-width:0}
+.net-card small{color:var(--muted);overflow-wrap:anywhere}
+.net-card i{font-style:normal;color:var(--accent)}
 .svc{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .card{--mx:50%;--my:50%}
@@ -260,7 +267,7 @@ html,body{overflow-x:clip}
 <div class="wrap">
   <nav class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Ing. Wolf"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#07102A" stroke="var(--accent)" stroke-width="5"/><g transform="translate(50 50) scale(.62) translate(-50 -51)"><use href="#halfWolf"/><use href="#halfWolf" transform="matrix(-1 0 0 1 100 0)"/></g></svg>Ing. Wolf</a>
-    <div class="nav-links"><a href="#servicios" data-i18n="navServices">Servicios</a><a href="#proyectos" data-i18n="navProjects">Proyectos</a><a href="#contacto" data-x="navContact">Contacto</a></div>
+    <div class="nav-links"><a href="#servicios" data-i18n="navServices">Servicios</a><a href="#proyectos" data-i18n="navProjects">Proyectos</a><a href="#redes" data-x="navSocial">Redes sociales</a><a href="#contacto" data-x="navContact">Contacto</a></div>
     <button class="sw" id="lang" type="button">English</button>
     <button class="sw" id="theme" type="button">☀️ Claro</button>
   </nav>
@@ -317,6 +324,17 @@ html,body{overflow-x:clip}
     <section class="sec" id="proyectos">
       <div class="sec-head reveal"><span class="idx">02</span><h2 data-i18n="navProjects">Proyectos</h2></div>
       <div class="grid" id="projects"></div>
+    </section>
+
+    <section class="sec" id="redes">
+      <div class="sec-head reveal"><span class="idx">03</span><h2 data-x="navSocial">Redes sociales</h2></div>
+      <p class="sub" data-x="socialText">Videos de ingeniería para la vida diaria. Sígueme en tu red favorita.</p>
+      <div class="nets">
+        <a class="net-card reveal" href="https://www.tiktok.com/@ingenierowolf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></svg><span><b>TikTok</b><small>@ingenierowolf</small></span><i aria-hidden="true">→</i></a>
+        <a class="net-card reveal" href="https://www.youtube.com/@ingenieroWolf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg><span><b>YouTube</b><small>@ingenieroWolf</small></span><i aria-hidden="true">→</i></a>
+        <a class="net-card reveal" href="https://www.instagram.com/ingenierowolf2026/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span><b>Instagram</b><small>@ingenierowolf2026</small></span><i aria-hidden="true">→</i></a>
+        <a class="net-card reveal" href="https://www.facebook.com/profile.php?id=61597535288968" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg><span><b>Facebook</b><small>Ing. Wolf</small></span><i aria-hidden="true">→</i></a>
+      </div>
     </section>
 
     <section class="contact reveal" id="contacto">
@@ -795,8 +813,8 @@ var ROLES = {
   en:["Websites that sell","Networks and servers that don't fail","Point of sale for restaurants","AI chatbots","CCTV and security"]
 };
 var XT = {
-  es:{kicker:"Ingeniería · Web · Redes · Sistemas",navContact:"Contacto",seeServices:"Ver servicios",statServices:"Servicios",statExamples:"Ejemplos reales",statProjects:"Proyectos",rolePre:"Hago "},
-  en:{kicker:"Engineering · Web · Networks · Systems",navContact:"Contact",seeServices:"See services",statServices:"Services",statExamples:"Real examples",statProjects:"Projects",rolePre:"I build "}
+  es:{kicker:"Ingeniería · Web · Redes · Sistemas",navContact:"Contacto",navSocial:"Redes sociales",socialText:"Videos de ingeniería para la vida diaria. Sígueme en tu red favorita.",seeServices:"Ver servicios",statServices:"Servicios",statExamples:"Ejemplos reales",statProjects:"Proyectos",rolePre:"Hago "},
+  en:{kicker:"Engineering · Web · Networks · Systems",navContact:"Contact",navSocial:"Social media",socialText:"Engineering videos for everyday life (in Spanish). Follow me on your favorite network.",seeServices:"See services",statServices:"Services",statExamples:"Real examples",statProjects:"Projects",rolePre:"I build "}
 };
 var STACK = ["Next.js","Supabase","Django","PostgreSQL","MikroTik","GPON / FTTH","Linux","Windows Server","Wi-Fi","CCTV","Telegram Bot","Stripe","PWA","IA / Chatbots","Cloudflare","SEO","Punto de venta","Redes"];
 var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -848,7 +866,7 @@ function restartTyping(){
 // nav pegajosa, progreso y scroll-spy
 (function(){
   var nav = document.getElementById("nav"), prog = document.getElementById("prog"), links = document.querySelectorAll(".nav-links a");
-  var secs = ["servicios","proyectos","contacto"].map(function(id){ return document.getElementById(id); });
+  var secs = ["servicios","proyectos","redes","contacto"].map(function(id){ return document.getElementById(id); });
   function onScroll(){
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
